@@ -2,6 +2,7 @@
 @font-face{font-family:"BIZ UDPMincho";font-weight:400;font-display:swap;src:url(assets/biz-udpmincho-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-052F}
 @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(assets/inter-latin-500-normal.woff2) format("woff2");}
 @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(assets/inter-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-052F}
+@font-face{font-family:"Mincho Display";font-weight:400;font-display:swap;src:url(assets/biz-udpmincho-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0400-052F;size-adjust:124%}
 :root{--ink:#221829;--pink:#eb008c;--paper:#f8f4fc;--sky:radial-gradient(ellipse at center,#fff 8%,#f8e5f6 51%,#e0e0f3 100%);--title:"BIZ UDPMincho";--body:"Inter"}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:500 18px/1.65 var(--body);letter-spacing:-.032em;font-synthesis:none;background:var(--paper)}
@@ -34,7 +35,9 @@ dialog::backdrop{background:none}
 .bar{padding:15px 24px;border-bottom:1.5px solid;border-radius:21px 21px 0 0;background:#ffddf2}
 .bar span{gap:12px}
 .bar i{width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 9px #f6009790}
-.bar b{height:19px;width:75px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 6px,transparent 6px 8px,currentColor 8px 10px,transparent 10px 11px,currentColor 11px 12px,transparent 12px 16px)}
+.edition{display:flex;align-items:center;gap:12px}
+.edition i{color:var(--pink)}
+.bar b,.edition i{height:19px;width:75px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 6px,transparent 6px 8px,currentColor 8px 10px,transparent 10px 11px,currentColor 11px 12px,transparent 12px 16px)}
 .symbol{height:clamp(110px,19vh,176px);position:relative;margin:20px auto 10px}
 .symbol img{position:absolute;left:50%;top:50%;translate:-50% -50%;height:100%;animation:float 4s ease-in-out infinite}
 .symbol img:first-child{height:59%;rotate:-7deg;animation-delay:-2s}
@@ -71,7 +74,7 @@ p{margin:22px auto 30px;max-width:560px}
 #gift .giftart{height:clamp(128px,38vw,204px);margin:0 auto 24px}
 /* Optical gap accounts for the scaled heading, button shadow and transparent ornament edge. */
 #gift{--gift-gap:40px}
-#gift h2:has(+ .cta){margin-bottom:calc(var(--gift-gap) + .19em)}
+#gift h2:has(+ .cta){margin-bottom:calc(var(--gift-gap) + 1px - .025em)}
 #gift em{color:#ff72c9}
 .finish{display:block;margin:calc(var(--gift-gap) + 3px - clamp(5px,1.5vw,7px)) auto 0;width:min(580px,90%)}
 footer a{text-decoration:underline}
@@ -167,10 +170,12 @@ footer span:last-child{display:none}
 }
 @media(min-width:560px) and (max-width:800px){.universe{width:min(88vw,67vh)}}
 @media(prefers-reduced-motion:reduce){.tape{justify-content:center}.orbit{transform:none}}
-h1,h2,.mail strong{letter-spacing:-.255em;word-spacing:.28em;padding-right:.25em;scale:.80 1.24}
+.mail strong{letter-spacing:-.255em;word-spacing:.28em;padding-right:.25em;scale:.80 1.24}
+.punct{margin-left:.15em}
+h2{font-family:"Mincho Display",var(--title);letter-spacing:-.45em;word-spacing:0.8em;padding-right:.45em;scale:.74 1.02}
 #question{font-size:min(10vw,62px)}
-.hero h1{font-size:8.6cqw;inset:9% 0 auto;scale:.77 1.16}
-.hero em{letter-spacing:-.245em;font-size:2.48em;padding-right:0;margin-top:.025em}
+.hero h1{font-family:var(--body);font-weight:500;letter-spacing:-.045em;word-spacing:.16em;font-size:8.6cqw;inset:9% 0 auto;scale:.77 1.16}
+.hero em{font-family:"Mincho Display",var(--title);font-weight:400;letter-spacing:-.45em;font-size:2.22em;padding-right:.45em;margin-top:.1em}
 .glint{right:9%;bottom:30%}
 .jewel{left:-3%;top:-1%}
 .halo{top:10%}
@@ -178,7 +183,7 @@ h1,h2,.mail strong{letter-spacing:-.255em;word-spacing:.28em;padding-right:.25em
 .mail strong svg{vertical-align:middle}
 @media(max-width:800px){
 .hero h1{width:98%;font-size:14.5cqw;inset:8% 0 auto}
-.hero em{font-size:1.75em;margin-top:3cqw}
+.hero em{font-size:1.57em;margin-top:3cqw}
 .halo{top:28%;rotate:-5deg}
 .glint{right:5%;bottom:25%}
 .jewel{top:-10%}

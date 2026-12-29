@@ -23,8 +23,8 @@ for (const charm of document.querySelectorAll('.charms button')) {
 // Two identical tracks make the join invisible at the end of each cycle.
 const tape = document.querySelector('.tape');
 const track = document.createElement('span');
-for (let i=0;i<4;i++) {
-  for (const phrase of ['SONYA IS THE BOSS','NO EXPIRATION','ETERNAL PRIME CLUB']) {
+for (let i=0;i<2;i++) {
+  for (const phrase of ['БОССУ МОЖНО ВСЁ','БОЛЬШЕ СПОНТАННЫХ ПОЕЗДОК','МЕНЬШЕ ДЕДЛАЙНОВ','БОЛЬШЕ ПОВОДОВ ДЛЯ БЛЁСТОК','ПРАЙМ БЕССРОЧНЫЙ']) {
     const star = document.createElement('i');
     star.className = 'diamond';
     track.append(star,phrase);
