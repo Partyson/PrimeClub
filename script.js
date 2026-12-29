@@ -24,7 +24,7 @@ for (const charm of document.querySelectorAll('.charms button')) {
 const tape = document.querySelector('.tape');
 const track = document.createElement('span');
 for (let i=0;i<2;i++) {
-  for (const phrase of ['БОССУ МОЖНО ВСЁ','БОЛЬШЕ СПОНТАННЫХ ПОЕЗДОК','МЕНЬШЕ ДЕДЛАЙНОВ','БОЛЬШЕ ПОВОДОВ ДЛЯ БЛЁСТОК','ПРАЙМ БЕССРОЧНЫЙ']) {
+  for (const phrase of ['SONYA IS THE BOSS','NEW YEAR SAME QUEEN','SMELLS LIKE SUCCESS','SONYA APPROVED','UNLIMITED POTENTIAL', 'GLOW MODE ON']) {
     const star = document.createElement('i');
     star.className = 'diamond';
     track.append(star,phrase);
@@ -33,6 +33,27 @@ for (let i=0;i<2;i++) {
 tape.append(track,track.cloneNode(true));
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+// The same particles are reused on every opening of the prediction.
+const perfume = document.querySelector('.perfume');
+for (let i=0;i<24;i++) {
+  const spark = document.createElement('i');
+  const burst = i>=14;
+  const side = i%2 ? 1 : -1;
+  spark.className = burst ? 'sparkle burst' : 'sparkle';
+  spark.style.setProperty('--x', (side*(38+i*13%25+(burst?9:0))-6)+'%');
+  spark.style.setProperty('--y', (i*17%43-32)+'%');
+  spark.style.setProperty('--size', (i+2)%3===0 ? '12px' : (3+i%3)+'px');
+  spark.style.setProperty('--delay', (burst ? (i-14)*.035 : -i*3.6/14)+'s');
+  perfume.append(spark);
+}
+
+const planet = document.querySelector('.planet-track');
+function syncPlanetMotion(){
+  if (reduced.matches) planet.pauseAnimations();
+  else planet.unpauseAnimations();
+}
+syncPlanetMotion();
+reduced.addEventListener('change',syncPlanetMotion);
 const orbit = document.querySelector('.orbit');
 const hero = document.querySelector('.hero');
 function tilt(x,y) {

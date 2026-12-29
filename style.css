@@ -8,7 +8,7 @@
 body{margin:0;color:var(--ink);font:500 18px/1.65 var(--body);letter-spacing:-.032em;font-synthesis:none;background:var(--paper)}
 html:has(dialog[open]){overflow:hidden}
 a,button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;cursor:pointer}
-a:hover{color:#bd0071}
+a:not(.cta):hover{color:#bd0071}
 button{border:none;background:none}
 a:focus-visible,button:focus-visible{outline:3px solid #7036fd;outline-offset:4px}
 header,footer,.edge,.bar,.brand,.buttons,.bar span{display:flex;align-items:center;justify-content:space-between}
@@ -38,45 +38,110 @@ dialog::backdrop{background:none}
 .edition{display:flex;align-items:center;gap:12px}
 .edition i{color:var(--pink)}
 .bar b,.edition i{height:19px;width:75px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 3px,currentColor 3px 6px,transparent 6px 8px,currentColor 8px 10px,transparent 10px 11px,currentColor 11px 12px,transparent 12px 16px)}
-.symbol{height:clamp(110px,19vh,176px);position:relative;margin:20px auto 10px}
-.symbol img{position:absolute;left:50%;top:50%;translate:-50% -50%;height:100%;animation:float 4s ease-in-out infinite}
-.symbol img:first-child{height:59%;rotate:-7deg;animation-delay:-2s}
 h1,h2{font:400 clamp(52px,7vw,114px)/1.12 var(--title);margin:0;letter-spacing:-.055em}
 em{display:inline-block;color:var(--pink);font-style:normal;}
 #question{font-size:clamp(50px,min(7.5vw,9vh),78px)}
 #question em,.hero em,#gift em{display:block}
 .buttons{gap:16px;padding:36px 8% 38px}
-.buttons button,.cta{border:1.6px solid var(--ink);border-radius:60px;background:white;transition:.18s;box-shadow:0 3px var(--ink)}
-.buttons button{flex:1;padding:10px;font-size:21px}
-#yes,.cta{background:var(--pink);color:white}
-.buttons button:hover,.cta:hover{transform:translateY(-3px);box-shadow:0 6px var(--ink)}
-.buttons button:active,.cta:active{transform:translateY(3px);box-shadow:none}
+.buttons button{flex:1;font-size:21px}
 section{position:relative;text-align:center;overflow:hidden;padding:clamp(70px,8vw,140px) 5vw}
 p{margin:22px auto 30px;max-width:560px}
-.cta{display:inline-block;padding:15px 32px}
+.cta,.buttons button{
+  display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  position:relative;gap:clamp(12px,4vw,21px);padding:0 clamp(14px,4vw,20px) 0 clamp(18px,5vw,26px);
+  min-height:62px;border:4px solid transparent;border-radius:60px;color:white;
+  --face:linear-gradient(#ff79ca 0%,#f51a97 19%,#cd006c 53%,#ae005c 88%,#f423a0);
+  background:var(--face) padding-box,
+    linear-gradient(165deg,#452039 0%,#fff 9%,#91768c 15%,#fff 21%,#362639 29%,#ffb3e1 35%,#fff 42%,#655368 50%,#251626 55%,#fff 64%,#ff8bd4 70%,#574057 78%,#fff 87%,#48213b 95%) border-box;
+  box-shadow:0 0 0 1px #491334,0 3px 6px #43062b45,inset 0 1px 2px #fff9,inset 0 -2px 3px #690034aa;
+  text-shadow:0 1px 2px #79003a;transition:transform .18s;
+}
+.buttons button{padding:0 12px;min-height:56px}
+#no{
+  --face:linear-gradient(#fff,#fff9ff 28%,#ebdeef 68%,#d1bfd6 90%,#fff);
+  color:var(--ink);text-shadow:0 1px white;
+  box-shadow:0 0 0 1px #58435a,0 3px 6px #43062b30,inset 0 1px 3px white;
+}
+.cta svg{flex:none;rotate:90deg}
+#gift .cta svg{rotate:-45deg}
+.cta::before,#yes::before{
+  content:"";position:absolute;left:15%;top:-15px;width:26px;height:26px;
+  background:white;clip-path:polygon(50% 0,56% 42%,100% 50%,56% 58%,50% 100%,44% 58%,0 50%,44% 42%);
+}
+@media(prefers-reduced-motion:no-preference){
+  :is(.cta,.buttons button)::after{
+    content:"";position:absolute;inset:-4px;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(112deg,transparent 42%,#fff2 46%,#fffe 49%,#fff4 51%,transparent 56%) 100% 0/300% 100% no-repeat;
+  }
+  :is(.cta,.buttons button):is(:hover,:focus-visible,:active)::after{animation:charm-shine .68s ease-out}
+  @media(hover:hover){:is(.cta,.buttons button):hover{transform:translateY(-2px)}}
+  :is(.cta,.buttons button):active{transform:translateY(1px)}
+}
 #letter{background:#ffdeef;overflow:clip}
 .mail{width:min(730px,96%);text-align:left;background:white;border:2px solid;padding:clamp(26px,5vw,72px);position:relative;margin:auto;box-shadow:7px 8px var(--pink);transform:rotate(-1.5deg)}
-.mail img{width:32%;position:absolute;top:-8%;right:-6%;rotate:10deg}
-.mail h2{font-size:clamp(28px,6.3vw,72px);margin-top:24px}
+.mail img{width:clamp(54px,17%,104px);position:absolute;top:0;right:5%;translate:0 -34%;rotate:14deg;filter:drop-shadow(1px 3px 2px #4f153739)}
+
 .mail p{margin:22px 0}
 .mail strong{display:inline-block;transform-origin:left;font:400 34px var(--title);color:#bf006f}
 #stars{background:var(--sky)}
-#stars h2,#gift h2{margin-top:24px}
+#stars h2{margin-top:24px}
 .charms{display:grid;grid-template-columns:repeat(3,1fr);max-width:1120px;margin:55px auto 0;gap:18px;align-items:start}
 .charms button{display:grid;place-items:center;gap:16px;padding:18px 12px}
-.charms img{height:150px;width:100%;object-fit:contain;transition:.35s}
-.charms button:hover img,.charms [aria-expanded=true] img{transform:scale(1.09) rotate(-8deg)}
+.charm{position:relative;display:block;max-width:100%;transition:scale .35s}
+.charm img{display:block;height:150px;width:auto;max-width:100%;object-fit:contain}
+.planet-track{display:block;height:150px;width:auto;overflow:visible}
+.ring-glow{filter:drop-shadow(0 0 6px #ff25ac)}
+.ring-shine{opacity:0;stroke-dasharray:70 1000}
+.crown img{aspect-ratio:3/2}
+.perfume{--art:url(assets/perfume.webp)}
+@media(prefers-reduced-motion:no-preference){
+  .charms [aria-expanded=true] .ring-shine{animation:ring-glint .85s ease-out}
+  .charms [aria-expanded=true] .crown{animation:crown-glint .7s ease-out}
+  .perfume{isolation:isolate}
+  .sparkle{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;animation:scent 3.6s ease-out var(--delay) infinite}
+  .sparkle::before{content:"";position:absolute;left:55%;top:26%;width:var(--size);aspect-ratio:1;border-radius:50%;background:radial-gradient(white 10%,#ff58bf 45%,#da007d);box-shadow:0 0 5px #ff39ba}
+  .sparkle:nth-child(3n)::before{border-radius:0;background:#f00091;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 38%)}
+  .sparkle.burst{animation:none}
+  .charms [aria-expanded=true] .burst{animation:scent 1.4s ease-out var(--delay)}
+  .perfume::after{content:"";position:absolute;inset:0;mask:var(--art) center/contain no-repeat;background:linear-gradient(112deg,transparent 42%,#fff5 47%,#fffe 50%,#fff5 53%,transparent 58%) 100% 0/300% 100% no-repeat}
+  .charms [aria-expanded=true] .charm::after{animation:charm-shine .85s ease-in-out}
+  .charms :is([aria-expanded=true],button:focus-visible) .charm{scale:1.07}
+  @media(hover:hover){.charms button:hover .charm{scale:1.07}}
+}
+@keyframes ring-glint{
+  0%{stroke-dashoffset:70}
+  25%,65%{opacity:.95}
+  100%{stroke-dashoffset:-980;opacity:0}
+}
+@keyframes crown-glint{35%{filter:brightness(1.38) drop-shadow(0 0 7px #ff42a880)}}
+@keyframes scent{
+  0%{transform:translate(0,0) scale(.5)}
+  24%{opacity:1}
+  55%{opacity:.95;transform:translate(var(--x),var(--y)) scale(1)}
+  100%{opacity:0;transform:translate(calc(var(--x) * 1.4),calc(var(--y) - 16%)) scale(.35)}
+}
+@keyframes charm-shine{to{background-position:0 0}}
 .charms b{border-bottom:1px solid;font-size:21px}
 .charms b:after{content:' +';color:#bd0071}
 .charms [aria-expanded=true] b:after{content:' −'}
 .charms span{font-size:16px;max-width:310px;animation:arrive .4s}
 #gift{background:#201628;color:white}
-#gift .giftart{height:clamp(128px,38vw,204px);margin:0 auto 24px}
+.gift-ornament{position:relative;width:min(580px,90%);margin-inline:auto;pointer-events:none}
+.gift-ornament:first-child{transform:scaleY(-1);margin-bottom:var(--gift-gap)}
+.gift-ornament::before,.gift-ornament::after{content:"";position:absolute;left:50%;top:47%;translate:-50% -50%}
+.gift-ornament::before{width:100%;height:180%;background:radial-gradient(ellipse,#ff55c683, #f7098e30 36%,transparent 70%)}
+.gift-ornament::after{width:72%;height:125%;background:
+  radial-gradient(ellipse 4% 10%,white,transparent),
+  radial-gradient(ellipse 50% 2%,#fff,#ff98df85 36%,transparent),
+  radial-gradient(ellipse 1% 50%,white,#ff98df80 35%,transparent),
+  radial-gradient(closest-side circle,#fff 2%,#ffb2ecb3 14%,#ff31ae45 44%,transparent);
+  mix-blend-mode:screen;animation:gift-glow 3.8s ease-in-out infinite}
+@keyframes gift-glow{50%{opacity:.68;scale:.84}}
 /* Optical gap accounts for the scaled heading, button shadow and transparent ornament edge. */
 #gift{--gift-gap:40px}
 #gift h2:has(+ .cta){margin-bottom:calc(var(--gift-gap) + 1px - .025em)}
 #gift em{color:#ff72c9}
-.finish{display:block;margin:calc(var(--gift-gap) + 3px - clamp(5px,1.5vw,7px)) auto 0;width:min(580px,90%)}
+.cta + .gift-ornament{margin-top:calc(var(--gift-gap) + 3px - clamp(5px,1.5vw,7px))}
 footer a{text-decoration:underline}
 @keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
 @keyframes arrive{from{opacity:0;transform:translateY(15px)}}
@@ -93,31 +158,29 @@ header{height:64px}
 .edge,.tag,footer,.bar{font-size:12px}
 .edge{bottom:18px}
 .bar{padding:12px 18px}
-.symbol{height:clamp(90px,16vh,135px);margin:16px auto 8px}
 #question{font-size:clamp(35px,13vw,68px)}
 .buttons{padding:26px 7% 29px;gap:12px}
-.buttons button{padding:8px;font-size:18px}
+.buttons button{min-height:48px;font-size:18px}
 body{font-size:16px}
 .charms{grid-template-columns:1fr;margin-top:12px;gap:0}
-.charms img{height:103px}
+.charms img,.planet-track{height:103px}
 .charms button{padding:22px 0;border-bottom:1px solid #22182933}
 .mail{transform:none;isolation:isolate}
-.mail img{top:-3%}
-.mail .tag{font-size:11px}
+
+
 .mail p{margin:16px 0}
 h2{font-size:11vw}
-.cta{padding:14px 24px}
+.cta{min-height:56px;font-size:clamp(15px,4.6vw,18px)}
 }
-@media(max-height:650px){.symbol{height:76px;margin:10px auto}.buttons{padding-block:19px}.scene{padding-block:68px 55px}#question{font-size:min(12vw,45px)}}
+@media(max-height:650px){.buttons{padding-block:19px}.scene{padding-block:68px 55px}#question{font-size:min(12vw,45px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.charms button:first-child img{clip-path:polygon(0 70%,27% 35%,60% 0,100% 0,100% 37%,69% 86%,32% 100%,0 100%)}
-.charms button:first-child img{width:auto;max-width:100%;aspect-ratio:470/299}
-.finish{clip-path:polygon(0 34%,41% 30%,48% 0,52% 0,59% 30%,100% 34%,100% 100%,0 100%)}
+
+.gift-ornament img{display:block;width:100%;position:relative;clip-path:polygon(0 34%,41% 30%,48% 0,52% 0,59% 30%,100% 34%,100% 100%,0 100%)}
 #question{line-height:1.16}
 #question em{margin-top:4px}
 #question{outline:none}
-.cta:hover{color:white;background:#bd0071}
-.charms button:nth-child(2) img{width:auto;max-width:100%}
+
+
 img[src$="star.webp"]{clip-path:polygon(45% 0,100% 0,100% 100%,0 100%,0 41%,26% 38%,40% 24%)}
 
 b{font-weight:500}
@@ -174,8 +237,8 @@ footer span:last-child{display:none}
 .punct{margin-left:.15em}
 h2{font-family:"Mincho Display",var(--title);letter-spacing:-.45em;word-spacing:0.8em;padding-right:.45em;scale:.74 1.02}
 #question{font-size:min(10vw,62px)}
-.hero h1{font-family:var(--body);font-weight:500;letter-spacing:-.045em;word-spacing:.16em;font-size:8.6cqw;inset:9% 0 auto;scale:.77 1.16}
-.hero em{font-family:"Mincho Display",var(--title);font-weight:400;letter-spacing:-.45em;font-size:2.22em;padding-right:.45em;margin-top:.1em}
+.hero h1{font-family:var(--body);font-weight:500;letter-spacing:-.045em;word-spacing:.16em;font-size:8.6cqw;inset:9% 0 auto}
+.hero em{font-family:"Mincho Display",var(--title);font-weight:400;letter-spacing:-.5em;font-size:2.22em;padding-right:.5em;scale:.77 1.16;margin-top:.1em}
 .glint{right:9%;bottom:30%}
 .jewel{left:-3%;top:-1%}
 .halo{top:10%}
@@ -183,7 +246,7 @@ h2{font-family:"Mincho Display",var(--title);letter-spacing:-.45em;word-spacing:
 .mail strong svg{vertical-align:middle}
 @media(max-width:800px){
 .hero h1{width:98%;font-size:14.5cqw;inset:8% 0 auto}
-.hero em{font-size:1.57em;margin-top:3cqw}
+.hero em{font-size:1.57em;margin-top:7cqw}
 .halo{top:28%;rotate:-5deg}
 .glint{right:5%;bottom:25%}
 .jewel{top:-10%}
@@ -192,12 +255,8 @@ h2{font-family:"Mincho Display",var(--title);letter-spacing:-.45em;word-spacing:
 h2{font-size:9.5vw}
 }
 @media(max-height:650px){#question{font-size:min(10.5vw,45px)}}
-/* Keep the compact certificate proportions without scaling button hit areas. */
-.tag,.bar span,.edge span,.tape span,footer>*{scale:1 1.18}
-p,.charms b,.charms span{scale:1 1.09}
-.mail p{transform-origin:left}
 #question{margin-block:20px}
 @media(max-width:800px){
-  .hero h1{scale:.82 1.16}
+  .hero em{scale:.82 1.16}
   .mail h2{margin-bottom:30px}
 }

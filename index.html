@@ -17,7 +17,6 @@
 <img class="spark s1" src="assets/star.webp" alt=""><img class="spark s2" src="assets/star.webp" alt="">
 <div class="window">
 <div class="bar"><span><i></i> PRIME CHECK</span><b class="barcode"></b></div>
-<div class="symbol"><img src="assets/ring.webp" alt=""><img src="assets/star.webp" alt=""></div>
 <h2 id="question" tabindex="-1" autofocus>Босс<span class="punct">,</span> ты <em>в прайме<span class="punct">?</span></em></h2>
 <div class="buttons"><button id="yes">Да</button><button id="no">Нет</button></div>
 </div>
@@ -32,7 +31,7 @@
     <img class="halo far" src="assets/ring.webp" alt="">
     <img class="jewel" src="assets/star.webp" alt="">
     <img class="satellite" src="assets/orb.webp" alt="">
-    <img class="trail" src="assets/flash.webp" alt="">
+    <img class="trail" src="assets/bolt.webp" alt="">
     <h1 tabindex="-1">С Новым годом,<em>Соня<span class="punct">!</span></em></h1>
     <img class="halo near" src="assets/ring.webp" alt="">
     <img class="pearl" src="assets/orb.webp" alt="">
@@ -40,11 +39,11 @@
     <img class="moon" src="assets/orb.webp" alt="">
   </div>
 </div>
-<a class="cta" href="#letter">Читать поздравление</a>
+<a class="cta" href="#letter">Читать поздравление<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
 </section>
 <div class="tape" aria-hidden="true"></div>
 <section id="letter">
-<div class="mail"><img src="assets/flash.webp" alt=""><div class="tag">ЛИЧНО В РУКИ &nbsp; / &nbsp; СОНЕ</div>
+<div class="mail"><img src="assets/heart-clip.webp" alt="">
 <h2>Дорогой <em>босс<span class="punct">,</span></em></h2>
 <p>желаю тебе много много денег, и мало мало проблем.</p>
 <p>Пусть рядом будут люди, с которыми можно смеяться и ничего не объяснять.</p>
@@ -52,22 +51,47 @@
 <strong>Бесконечный респект <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 28C-12 9 10 -2 16 10C22 -2 44 9 16 28Z"/></svg></strong></div>
 </section>
 <section id="stars">
-<div class="tag">PRIME HOROSCOPE</div><h2>Что тебе приготовила<em>судьба<span class="punct">?</span></em></h2>
+<div class="tag">PRIME HOROSCOPE</div><h2>Что задумала <em>судьба<span class="punct">?</span></em></h2>
 <p>Нажми на каждый талисман, чтобы открыть все три предсказания.</p>
 <div class="charms">
-<button aria-expanded="false"><img src="assets/planet.webp" alt=""><b>Приключения</b><span hidden>В твоей галерее появятся фотографии из места, о котором ты пока даже не думаешь</span></button>
-<button aria-expanded="false"><img src="assets/crown.webp" alt=""><b>Карьера</b><span hidden>Тебя ждёт повышение. Хотя выше босса, конечно, уже некуда</span></button>
-<button aria-expanded="false"><img src="assets/flash.webp" alt=""><b>Красота</b><span hidden>Ты найдёшь свой аромат. Теперь у вопроса "чем так вкусно пахнет?" будет один ответ - Соней</span></button>
+<button aria-expanded="false"><i class="charm planet" aria-hidden="true">
+  <svg viewBox="0 0 470 299" class="planet-track" focusable="false">
+    <defs>
+      <linearGradient id="chrome-ring" x2="0" y2="1">
+        <stop stop-color="#ff34bc"/><stop offset=".24" stop-color="#ffd6f4"/>
+        <stop offset=".48" stop-color="#eb008c"/><stop offset=".72" stop-color="#ff8cd8"/>
+        <stop offset="1" stop-color="#b50070"/>
+      </linearGradient>
+      <path id="ball-path" d="M470 150 A235 52 0 1 1 0 150 A235 52 0 1 1 470 150 Z" />
+    </defs>
+    <g transform="rotate(-24 235 150)">
+      <g fill="none">
+        <use href="#ball-path" stroke="url(#chrome-ring)" stroke-width="9" class="ring-glow"/>
+        <use href="#ball-path" stroke="#fff4fc" stroke-width="3"/>
+        <use href="#ball-path" stroke="white" stroke-width="9" class="ring-shine"/>
+      </g>
+      <g>
+        <image href="assets/orb.webp" x="-49" y="-49" width="98" height="98" transform="rotate(24)"/>
+        <animateMotion dur="8s" begin="-1.2s" repeatCount="indefinite"><mpath href="#ball-path"/></animateMotion>
+      </g>
+      <g>
+        <image href="assets/orb.webp" x="-28" y="-28" width="56" height="56" transform="rotate(24)"/>
+        <animateMotion dur="8s" begin="-6.6s" repeatCount="indefinite"><mpath href="#ball-path"/></animateMotion>
+      </g>
+    </g>
+  </svg></i><b>Приключения</b><span hidden>В твоей галерее появятся фотографии из места, о котором ты пока даже не думаешь</span></button>
+<button aria-expanded="false"><i class="charm crown" aria-hidden="true"><picture>
+  <source media="(prefers-reduced-motion: no-preference)" srcset="assets/crown-spin.webp">
+  <img src="assets/crown.webp" loading="lazy" alt="">
+</picture></i><b>Карьера</b><span hidden>Тебя ждёт повышение. Хотя выше босса, конечно, уже некуда</span></button>
+<button aria-expanded="false"><i class="charm perfume" aria-hidden="true"><img src="assets/perfume.webp" alt=""></i><b>Красота</b><span hidden>Ты найдёшь свой аромат. Теперь у вопроса "чем так вкусно пахнет?" будет один ответ - Соней</span></button>
 </div>
 </section>
 <section id="gift">
-<div class="wrap"><div class="symbol giftart" aria-hidden="true">
-  <img src="assets/ring.webp" alt="">
-  <img src="assets/star.webp" alt="">
-</div><div class="tag">GOLD APPLE &nbsp; / &nbsp; FOR THE BOSS</div>
+<div class="wrap"><div class="gift-ornament" aria-hidden="true"><img src="assets/wings.webp" alt=""></div>
 <h2>А теперь <em>подарок<span class="punct">!</span></em></h2>
-<a class="cta" href="https://goldapple.ru/" target="_blank" rel="noopener">В Золотое Яблоко</a>
-<img class="finish" src="assets/wings.webp" alt=""></div>
+<a class="cta" href="https://goldapple.ru/" target="_blank" rel="noopener">В Золотое Яблоко<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+<div class="gift-ornament" aria-hidden="true"><img src="assets/wings.webp" alt=""></div></div>
 </section>
 </main>
 <footer><span>ETERNAL PRIME CLUB</span><a href="#home">Наверх</a><span>001 / 001</span></footer>
