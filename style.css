@@ -4,16 +4,16 @@
 @font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url(assets/inter-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-052F}
 :root{--ink:#221829;--pink:#eb008c;--paper:#f8f4fc;--sky:radial-gradient(ellipse at center,#fff 8%,#f8e5f6 51%,#e0e0f3 100%);--title:"BIZ UDPMincho";--body:"Inter"}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:500 18px/1.55 var(--body);font-synthesis:none;background:var(--paper)}
+body{margin:0;color:var(--ink);font:500 18px/1.65 var(--body);letter-spacing:-.032em;font-synthesis:none;background:var(--paper)}
 html:has(dialog[open]){overflow:hidden}
-a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+a,button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;cursor:pointer}
 a:hover{color:#bd0071}
 button{border:none;background:none}
 a:focus-visible,button:focus-visible{outline:3px solid #7036fd;outline-offset:4px}
 header,footer,.edge,.bar,.brand,.store,.buttons,.bar span{display:flex;align-items:center;justify-content:space-between}
 header,footer{padding:0 4vw;height:80px;font-size:15px}
 header{position:absolute;inset:0 0 auto;z-index:2}
-.brand{font:400 24px/1 var(--title);letter-spacing:-.06em;gap:4px}
+.brand{font:400 24px/1 var(--title);letter-spacing:-.075em;gap:4px;scale:.94 1.35;transform-origin:left}
 .brand img{width:63px}
 .store{gap:7px;letter-spacing:-.04em;font:500 15px var(--body);border-bottom:1px solid;padding:4px 0}
 body:has(dialog[open]) main,body:has(dialog[open]) footer{visibility:hidden}
@@ -30,7 +30,7 @@ dialog::backdrop{background:none}
 .s1{left:13%;top:18%;rotate:-12deg}
 .s2{right:12%;bottom:14%;rotate:13deg;animation-delay:-2s}
 .edge{bottom:24px;left:4%;right:4%}
-.tag,.bar,.edge,footer{font:500 14px/1.4 var(--body);letter-spacing:.065em}
+.tag,.bar,.edge,footer{font:500 14px/1.4 var(--body);letter-spacing:-.025em}
 .window{width:min(510px,100%);background:linear-gradient(160deg,#fff 40%,#fff5fc);border:1.6px solid;border-radius:22px;box-shadow:5px 6px 0 var(--ink),0 25px 90px #ca49a233;text-align:center;animation:arrive .5s ease-out}
 .bar{padding:15px 24px;border-bottom:1.5px solid;border-radius:21px 21px 0 0;background:#ffddf2}
 .bar span{gap:12px}
@@ -57,7 +57,7 @@ p{margin:22px auto 30px;max-width:560px}
 .mail img{width:32%;position:absolute;top:-8%;right:-6%;rotate:10deg}
 .mail h2{font-size:clamp(28px,6.3vw,72px);margin-top:24px}
 .mail p{margin:22px 0}
-.mail strong{font:400 34px var(--title);color:#bf006f}
+.mail strong{display:inline-block;transform-origin:left;font:400 34px var(--title);color:#bf006f}
 #stars{background:var(--sky)}
 #stars h2,#gift h2{margin-top:24px}
 .charms{display:grid;grid-template-columns:repeat(3,1fr);max-width:1120px;margin:55px auto 0;gap:18px;align-items:start}
@@ -136,7 +136,7 @@ b{font-weight:500}
 .orbit img:nth-child(even){animation-delay:-3s}
 @keyframes bob{to{translate:0 -1cqw}}
 .hero p{margin:8px 0 22px}
-.tape{display:flex;white-space:nowrap;overflow:hidden;background:var(--ink);color:#ffc1e6;height:54px;align-items:center;font-size:18px;letter-spacing:.06em}
+.tape{display:flex;white-space:nowrap;overflow:hidden;background:var(--ink);color:#ffc1e6;height:54px;align-items:center;font-size:18px;letter-spacing:-.03em}
 .tape span{display:flex;align-items:center;flex:none;animation:marquee 35s linear infinite}
 .tape i{margin:0 28px}
 @keyframes marquee{to{transform:translateX(-100%)}}
@@ -167,17 +167,17 @@ footer span:last-child{display:none}
 }
 @media(min-width:560px) and (max-width:800px){.universe{width:min(88vw,67vh)}}
 @media(prefers-reduced-motion:reduce){.tape{justify-content:center}.orbit{transform:none}}
-h1,h2,.mail strong{letter-spacing:-.195em;word-spacing:.2em;padding-right:.22em}
+h1,h2,.mail strong{letter-spacing:-.255em;word-spacing:.28em;padding-right:.25em;scale:.80 1.24}
 #question{font-size:min(10vw,62px)}
-.hero h1{letter-spacing:-.195em;font-size:7.85cqw;inset:10% 0 auto}
-.hero em{letter-spacing:-.175em;font-size:2.55em;padding-right:0;margin-top:.04em}
+.hero h1{font-size:8.6cqw;inset:9% 0 auto;scale:.77 1.16}
+.hero em{letter-spacing:-.245em;font-size:2.48em;padding-right:0;margin-top:.025em}
 .glint{right:9%;bottom:30%}
 .jewel{left:-3%;top:-1%}
 .halo{top:10%}
-.mail h2{font-size:clamp(24px,6.1vw,64px)}
+.mail h2{font-size:clamp(24px,6.1vw,59px);transform-origin:left}
 .mail strong svg{vertical-align:middle}
 @media(max-width:800px){
-.hero h1{width:98%;font-size:13.9cqw;inset:8% 0 auto}
+.hero h1{width:98%;font-size:14.5cqw;inset:8% 0 auto}
 .hero em{font-size:1.75em;margin-top:3cqw}
 .halo{top:28%;rotate:-5deg}
 .glint{right:5%;bottom:25%}
@@ -187,4 +187,12 @@ h1,h2,.mail strong{letter-spacing:-.195em;word-spacing:.2em;padding-right:.22em}
 h2{font-size:9.5vw}
 }
 @media(max-height:650px){#question{font-size:min(10.5vw,45px)}}
-
+/* Keep the compact certificate proportions without scaling button hit areas. */
+.tag,.bar span,.edge span,.store,.tape span,footer>*{scale:1 1.18}
+p,.charms b,.charms span{scale:1 1.09}
+.mail p{transform-origin:left}
+#question{margin-block:20px}
+@media(max-width:800px){
+  .hero h1{scale:.82 1.16}
+  .mail h2{margin-bottom:30px}
+}
