@@ -233,9 +233,9 @@ footer span:last-child{display:none}
 }
 @media(min-width:560px) and (max-width:800px){.universe{width:min(88vw,67vh)}}
 @media(prefers-reduced-motion:reduce){.tape{justify-content:center}.orbit{transform:none}}
-.mail strong{letter-spacing:-.255em;word-spacing:.28em;padding-right:.25em;scale:.80 1.24}
+.mail strong{letter-spacing:-.4em;word-spacing:.28em;padding-right:.25em;scale:.80 1.24;display:flex;}
 .punct{margin-left:.15em}
-h2{font-family:"Mincho Display",var(--title);letter-spacing:-.45em;word-spacing:0.8em;padding-right:.45em;scale:.74 1.02}
+h2{font-family:"Mincho Display",var(--title);letter-spacing:-.5em;word-spacing:0.8em;padding-right:.45em;scale:.74 1.02}
 #question{font-size:min(10vw,62px)}
 .hero h1{font-family:var(--body);font-weight:500;letter-spacing:-.045em;word-spacing:.16em;font-size:8.6cqw;inset:9% 0 auto}
 .hero em{font-family:"Mincho Display",var(--title);font-weight:400;letter-spacing:-.5em;font-size:2.22em;padding-right:.5em;scale:.77 1.16;margin-top:.1em}
@@ -258,5 +258,8 @@ h2{font-size:9.5vw}
 #question{margin-block:20px}
 @media(max-width:800px){
   .hero em{scale:.82 1.16}
-  .mail h2{margin-bottom:30px}
+}
+.happynewyear {
+	line-height: 0.8em;
+	margin-bottom: 0.5em;
 }
