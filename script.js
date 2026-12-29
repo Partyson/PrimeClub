@@ -55,9 +55,7 @@ tile.width=tile.height=192;
 const ctx=tile.getContext('2d');
 const pixels=ctx.createImageData(192,192);
 for(let i=0;i<pixels.data.length;i+=4){
-  const level=Math.random()*255;
-  pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=level;
-  pixels.data[i+3]=255;
+  pixels.data[i+3]=Math.random()*255;
 }
 ctx.putImageData(pixels,0,0);
 document.documentElement.style.setProperty('--noise','url('+tile.toDataURL()+')');
@@ -75,25 +73,9 @@ for(const area of document.querySelectorAll('.scene,.hero,#letter,#stars,#gift')
   area.append(layer);
   observer.observe(layer);
 }
-const toggle=document.querySelector('.grain-mode');
-let frame;
 function animateNoise(){
   const offset='translate3d('+Math.floor(Math.random()*192)+'px,'+Math.floor(Math.random()*192)+'px,0)';
   for(const layer of layers)layer.style.transform=offset;
-  frame=requestAnimationFrame(animateNoise);
+  requestAnimationFrame(animateNoise);
 }
-function setNoise(live){
-  cancelAnimationFrame(frame);
-  toggle.textContent=live?'Зерно · в движении':'Зерно · статика';
-  toggle.setAttribute('aria-pressed',String(live));
-  if(live)animateNoise();
-}
-function readNoise(){
-  try{return localStorage.getItem('prime-grain')==='live'}catch{return false}
-}
-setNoise(!reduced.matches && readNoise());
-toggle.onclick=()=>{
-  const live=toggle.getAttribute('aria-pressed')!=='true';
-  setNoise(live);
-  try{localStorage.setItem('prime-grain',live?'live':'still')}catch{}
-};
+animateNoise();
