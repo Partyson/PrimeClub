@@ -69,8 +69,11 @@ p{margin:22px auto 30px;max-width:560px}
 .charms span{font-size:16px;max-width:310px;animation:arrive .4s}
 #gift{background:#201628;color:white}
 #gift .giftart{height:clamp(128px,38vw,204px);margin:0 auto 24px}
+/* Optical gap accounts for the scaled heading, button shadow and transparent ornament edge. */
+#gift{--gift-gap:40px}
+#gift h2:has(+ .cta){margin-bottom:calc(var(--gift-gap) + .19em)}
 #gift em{color:#ff72c9}
-.finish{display:block;margin:54px auto 0;width:min(580px,90%)}
+.finish{display:block;margin:calc(var(--gift-gap) + 3px - clamp(5px,1.5vw,7px)) auto 0;width:min(580px,90%)}
 footer a{text-decoration:underline}
 @keyframes float{50%{transform:translateY(-9px) rotate(3deg)}}
 @keyframes arrive{from{opacity:0;transform:translateY(15px)}}
